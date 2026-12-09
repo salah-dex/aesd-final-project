@@ -1,78 +1,51 @@
 # AESD Final Project
 
-A reproducible Buildroot-based embedded Linux project for the **STM32MP157D-DK1**. The project integrates an AESD Linux character device and a TCP server application into a complete target image.
+A small, reproducible Buildroot-based embedded Linux project for the **STM32MP157D-DK1**. The project reuses AESD course work to connect a TCP server with a Linux character device driver.
 
-## Documentation
+## Project Wiki
 
-- [Project overview](docs/PROJECT_OVERVIEW.md)
-- [Project schedule](docs/SCHEDULE.md)
-- [Build and deployment guide](docs/BUILD_AND_DEPLOYMENT.md)
-- [Testing guide](docs/TESTING.md)
+- [Project overview](https://github.com/salah-dex/aesd-final-project/wiki/Project-Overview)
+- [Development schedule](https://github.com/salah-dex/aesd-final-project/wiki/Development-Schedule)
+- [Build and deployment notes](https://github.com/salah-dex/aesd-final-project/wiki/Build-and-Deployment)
+- [Testing plan](https://github.com/salah-dex/aesd-final-project/wiki/Testing)
+
+Repository copies of these documents are in [`docs/`](docs/), so the content is versioned alongside the code.
+
+## Project at a Glance
+
+- **Target:** STM32MP157D-DK1 (Cortex-A7 running Linux)
+- **Base:** [Bootlin Buildroot External ST](https://github.com/bootlin/buildroot-external-st)
+- **Scope:** one working TCP-to-character-device data path, a minimal reproducible build/deployment guide, and documented validation
+- **Plan:** three weekly sprints, **6 hours per sprint / 18 hours total**
 
 ## Repository Structure
 
 ```text
 .
-├── buildroot/
-│   └── configs/                 # Project-specific Buildroot defconfigs
-├── external/
-│   ├── Config.in                # External tree package menu
-│   ├── external.desc            # Buildroot external descriptor
-│   └── package/                 # AESD Buildroot packages
+├── buildroot/configs/            # Project defconfig (once verified)
+├── external/                     # Buildroot external tree and packages
+│   └── package/
 │       ├── aesdchar/
 │       └── aesdsocket/
-├── kernel/
-│   └── aesdchar/                # Character device source
-├── application/
-│   └── aesdsocket/              # TCP server source
-├── rootfs-overlay/
-│   ├── etc/init.d/              # Startup scripts
-│   └── etc/fstab                # Optional target filesystem configuration
-├── board/
-│   └── stm32mp157d-dk1/
-│       ├── patches/             # Board-specific patches
-│       └── post-image.sh        # Image assembly script
-├── tests/
-│   ├── integration/             # Target integration tests
-│   ├── unit/                    # Host-side unit tests
-│   └── scripts/                 # Test automation
-├── docs/
-│   ├── architecture/            # Architecture diagrams and decisions
-│   └── adr/                     # Architecture decision records
-├── submodules/                  # Bootlin and source repositories
+├── kernel/aesdchar/              # Character device source/adaptation
+├── application/aesdsocket/       # TCP server source/adaptation
+├── rootfs-overlay/etc/init.d/    # Target startup integration
+├── board/stm32mp157d-dk1/        # Board-specific files and image steps
+├── tests/                        # Host and target validation scripts
+├── docs/                         # Versioned copies of project documentation
 └── README.md
 ```
 
-## Base Repositories
+The folders are scaffolding until populated and tested; their presence does not indicate that a build or hardware validation has succeeded.
 
-The project uses Bootlin's **buildroot-external-st** as the starting point for STM32 platform support:
+## Source Dependencies
 
-- Buildroot: `https://github.com/buildroot/buildroot`
-- Bootlin ST external tree: `https://github.com/bootlin/buildroot-external-st`
+The Bootlin ST external tree is the compatibility starting point. Buildroot and other upstream/course sources should be pinned to known revisions after board and release compatibility are checked. Do not copy an unverified defconfig or assume every ST board configuration supports this exact DK1 variant.
 
-The exact versions will be pinned as Git submodules after compatibility is verified.
+## Definition of Done
 
-## Goals
+A task is done when its acceptance criteria are met, its verification result is recorded, and any remaining blockers are explicit. Hardware-dependent work is not complete based on a successful compile alone.
 
-1. Build a reproducible embedded Linux image for the STM32MP157D-DK1.
-2. Integrate an AESD circular-buffer character device.
-3. Integrate a TCP server in userspace.
-4. Transfer received TCP data through `/dev/aesdchar`.
-5. Document build, deployment, testing and hardware demonstration procedures.
+## Current Status
 
-## Status
-
-**Current phase:** Sprint 1 — Buildroot Platform Bring-up.
-
-The supported configurations, board compatibility and deployment artifacts are still under investigation.
-
-## Hardware
-
-- Board: STM32MP157D-DK1
-- SoC: STM32MP157D
-- CPU: ARM Cortex-A7
-- Interfaces: Ethernet, USB, SD card, serial console
-
-## License
-
-No project license has been selected yet.
+Sprint 1 planning is scoped to six hours. Board compatibility and physical-board access are risks to validate early. See the [schedule](https://github.com/salah-dex/aesd-final-project/wiki/Development-Schedule) for sprint tasks and estimates.

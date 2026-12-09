@@ -1,26 +1,22 @@
-# Build and Deployment
+# Build and Deployment Notes
 
-## Prerequisites
+The board configuration and deployment flow are not yet verified. Do not treat this document as a ready-to-run flashing recipe until Sprint 1 confirms the selected Bootlin/Buildroot revisions and artifact layout.
 
-Before the first build, verify host support for Buildroot, available storage and required Debian/Ubuntu packages.
+## Before Building
 
-The final commands will be recorded after the target configuration is verified.
+1. Record the host OS and required Buildroot host packages.
+2. Pin the Buildroot and external-tree revisions.
+3. Confirm that the selected defconfig/device tree supports the STM32MP157D-DK1, not merely a related STM32 board.
+4. Record available disk space and expected build duration.
 
-## Source Layout
+## Build Procedure
 
-The project will use the Bootlin external ST repository as a compatibility base. Buildroot, the external tree and course source repositories will be pinned as Git submodules after compatibility checks.
+Once the compatible configuration has been confirmed, add exact commands here, including external-tree selection, defconfig, build command and artifact locations. Keep the commands aligned with the committed revision/configuration.
 
-## Initial Investigation
+## Deployment and Serial Console
 
-Sprint 1 must verify:
+Document the verified SD-card layout, boot switches/jumpers, serial-console settings and recovery steps only after checking against the board documentation and successfully testing them. Never write an image to a host disk without confirming the target device.
 
-- STM32MP157D-DK1 support in the selected external tree.
-- Compatible Buildroot release.
-- Kernel and U-Boot configuration.
-- Device-tree availability.
-- SD card deployment procedure.
-- Serial console settings.
+## Validation Record
 
-## Deployment
-
-Deployment and boot instructions will include the required bootloader, kernel, device tree, root filesystem and SD-card layout only after the generated artifacts have been verified.
+For each successful build or deployment, record date, source revisions, configuration, command, result and relevant log/artifact references. A successful build alone does not demonstrate a successful board boot.

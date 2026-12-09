@@ -1,116 +1,80 @@
 # AESD Final Project — Project Overview
 
-## Project Description
+## Purpose
 
-This project develops and integrates a complete embedded Linux system for the **STM32MP157D-DK1** using Buildroot. It consolidates previous AESD assignments into a reproducible application that combines POSIX TCP networking with a custom Linux character device driver.
+Build and validate a focused embedded Linux system for the **STM32MP157D-DK1** using Buildroot. The project brings together course work on embedded C, Linux character devices, POSIX networking and Buildroot integration.
 
-A remote client communicates with the board over Ethernet. The AESD TCP server receives data and exchanges it with a kernel character device that stores data in a circular buffer.
+A remote TCP client sends data to a userspace server on the board. The server stores and retrieves data through `/dev/aesdchar`, backed by the AESD character driver's circular buffer.
 
-## Goals
+## Scope for the 18-Hour Project
 
-1. Configure a customized Buildroot system for the target board.
-2. Integrate a Linux character device implementing a circular buffer.
-3. Integrate a multithreaded TCP server.
-4. Establish communication between userspace and kernel space through `/dev/aesdchar`.
-5. Package the application and kernel module in the generated image.
-6. Test hardware bring-up, networking, concurrency and error handling.
-7. Document reproducible build, deployment and validation procedures.
+The project is intentionally limited to a demonstrable end-to-end milestone:
 
-## Target Hardware
+1. Identify a viable Buildroot/external-tree configuration for the board and record exact revisions.
+2. Produce a repeatable Buildroot configuration and build attempt.
+3. Integrate the AESD driver and TCP server to the extent supported by available hardware and build time.
+4. Verify the driver and network data path using the board if available; otherwise clearly label host/QEMU checks as substitutes, not hardware validation.
+5. Document exact setup, build, deployment and test steps, including known limitations.
 
-| Item | Description |
+Optional features such as sophisticated multi-client behavior, broad test automation and extensive reliability hardening are out of scope unless the core path is complete early.
+
+## Target Platform
+
+| Item | Target |
 |---|---|
 | Board | STM32MP157D-DK1 |
 | SoC | STM32MP157D |
-| Application processor | ARM Cortex-A7 |
-| Real-time processor | ARM Cortex-M4 (out of initial scope) |
-| Interfaces | Ethernet, USB, SD card, serial console |
+| Linux processor | ARM Cortex-A7 |
+| Cortex-M4 | Outside this initial project scope |
+| Interfaces | Ethernet, SD card, serial console, USB |
 
-## System Architecture
+## Architecture and Data Flow
 
 ```mermaid
 flowchart LR
-    Client[Remote TCP Client]
-    Ethernet[Ethernet Interface]
-
-    subgraph Board[STM32MP157D-DK1]
-        subgraph Linux[Embedded Linux on Cortex-A7]
-            Server[AESD TCP Server]
-            Driver[AESD Character Device]
-            Buffer[Circular Buffer]
-            Network[TCP/IP Network Stack]
-        end
-    end
-
-    Client <-->|TCP/IP| Ethernet
-    Ethernet <--> Network
-    Network <--> Server
-    Server <-->|read/write| Driver
-    Driver <--> Buffer
+    Client[Remote TCP client] <-->|TCP/IP| Network[Linux network stack]
+    Network <--> Server[AESD TCP server]
+    Server <-->|read/write| Device[/dev/aesdchar]
+    Device <--> Driver[AESD character driver]
+    Driver <--> Buffer[Circular buffer]
 ```
 
-## Data Flow
+1. A client connects to the server.
+2. The server receives client data.
+3. The server writes data to the character device.
+4. The driver stores data in its synchronized circular buffer.
+5. The server reads the required stored data and returns a response according to the agreed application behavior.
 
-1. A client establishes a TCP connection.
-2. The server accepts and processes the connection.
-3. Incoming data is written to `/dev/aesdchar`.
-4. The character driver stores the data in a synchronized circular buffer.
-5. Stored data is retrieved through the character device where required by the protocol.
-6. The server sends the corresponding response to the client.
+TCP is a byte stream, so protocol message boundaries and any newline-based behavior must be confirmed against the reused course implementation rather than assumed.
 
-## Main Components
+## Components
 
-| Component | Responsibility |
+| Component | Role |
 |---|---|
-| Buildroot | Generates the toolchain, kernel, bootloader and root filesystem |
-| Bootlin external ST tree | Supplies STM32-specific board support and may be used as a base |
-| AESD character driver | Implements `/dev/aesdchar` and circular-buffer storage |
-| AESD TCP server | Accepts clients and communicates with the character device |
-| Root filesystem | Packages binaries, modules, startup scripts and configuration |
-| Integration tests | Validate network, driver and lifecycle behavior |
+| Buildroot | Produces the configured target system and root filesystem |
+| Bootlin external ST tree | Candidate starting point for ST platform support; compatibility must be confirmed |
+| AESD character device | Provides circular-buffer storage through a Linux device interface |
+| AESD TCP server | Provides the remote TCP interface and uses the device |
+| Tests and documentation | Make build and runtime results repeatable and auditable |
 
-## Build System
+## Reuse and Dependencies
 
-Buildroot is the primary build system. The Bootlin **buildroot-external-st** repository is an initial compatibility candidate and may require adaptation or an updated board configuration.
+Planned course material: the `aesdchar` driver, `aesdsocket` server, and Buildroot external/package integration. The repository should document the source assignment/revision and any modifications. The initial external-tree reference is [Bootlin buildroot-external-st](https://github.com/bootlin/buildroot-external-st).
 
-The project will maintain pinned source revisions after Sprint 1 compatibility validation.
-
-## Previous AESD Work
-
-The implementation consolidates concepts and source material from:
-
-- The `aesdsocket` POSIX TCP server assignment.
-- The `aesdchar` Linux character device assignment.
-- Buildroot external-tree, package and root-filesystem integration assignments.
-
-Exact source mappings and adaptations will be documented during implementation.
+Buildroot, external-tree, kernel and bootloader revisions must be pinned only after compatibility investigation. No board image or hardware support should be described as verified until actually built and booted.
 
 ## Deliverables
 
-- Public source repository.
-- Reproducible Buildroot external tree and defconfig.
-- Integrated character driver and TCP server packages.
-- Bootable image and deployment instructions.
-- Character-driver and network integration tests.
-- Architecture and build documentation.
-- GitHub issues and project board progress.
-- Demonstration evidence from the physical board.
+- A public source repository with a reproducible project configuration.
+- An integrated driver and TCP server or a written, evidence-based blocker if board support prevents integration within scope.
+- Build, deployment and test instructions.
+- Recorded build/runtime evidence and explicit known limitations.
+- Sprint issues and project tracking kept current.
 
-## Development Sprints
+## Schedule and Status
 
-| Sprint | Objective | Effort |
-|---|---|---:|
-| Sprint 1 | Buildroot Platform Bring-up | 12h |
-| Sprint 2 | Driver and Application Integration | 12h |
-| Sprint 3 | Testing, Reliability and Delivery | 12h |
-| **Total** | | **36h** |
+The plan is three weekly sprints, each capped at six hours (**18 hours total**). See the [Development Schedule](https://github.com/salah-dex/aesd-final-project/wiki/Development-Schedule). The current phase is Sprint 1 planning; no hardware bring-up or integration is claimed complete.
 
 ## Definition of Done
 
-A task is complete only when implementation or investigation is finished, acceptance criteria are satisfied, verification is performed, critical issues are resolved or documented, and relevant repository documentation is updated.
-
-## Development Status
-
-**Current phase:** Sprint 1 — Buildroot Platform Bring-up.
-
-Priority work is verifying exact board support and the compatibility of the Bootlin external tree with the STM32MP157D-DK1.
+A task is complete when its acceptance criteria are checked, verification output or evidence is captured, documentation is updated, and unresolved limitations/blockers are recorded. Code written without verification is not sufficient for hardware-dependent tasks.

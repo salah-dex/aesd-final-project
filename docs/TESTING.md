@@ -1,30 +1,24 @@
-# Testing
+# Testing Plan
 
-## Test Areas
+Record each test command, environment, expected result and observed result. Distinguish physical-board tests from host/QEMU tests.
 
-### Character Device
+## Driver Smoke Test
 
-- Open, read and write operations.
-- Circular-buffer wraparound.
-- Reads across buffer boundaries.
-- Partial reads.
-- Concurrent access.
+- Confirm the module loads and `/dev/aesdchar` exists.
+- Write a short known byte sequence, read it back according to the driver's interface, and compare exact bytes.
+- Record permissions, kernel logs and any cleanup needed.
 
-### TCP Server
+## TCP Smoke Test
 
-- Client connection and disconnection.
-- Multiple clients.
-- Unexpected connection termination.
-- Socket and descriptor cleanup.
-- Driver access errors.
+- Start the server and connect using a documented client command/script.
+- Send one known message using the protocol's expected terminator/boundary.
+- Verify the server's response and, where possible, inspect the character-device data.
+- Disconnect and confirm the server remains usable.
 
-### Integration
+## Minimal Integration Test
 
-- Remote TCP data reaches `/dev/aesdchar`.
-- Data retrieved by the server is returned to the client.
-- Server startup follows driver initialization.
-- Shutdown leaves the system in a safe state.
+Verify the same known input travels from a remote client through the TCP server into `/dev/aesdchar` and the expected response returns. Record the board, interface/IP, software revisions and logs.
 
-## Hardware Evidence
+## Evidence and Limitations
 
-Tests on the board must capture serial-console logs, network validation, module/device node state and representative client/server output.
+Capture serial/kernel logs and client/server output for physical tests. Mark tests run under QEMU or on the host as substitutes, not physical hardware evidence. Defer concurrency, wraparound stress and failure-injection tests if they exceed the 18-hour project capacity; list them as future work instead of claiming coverage.
