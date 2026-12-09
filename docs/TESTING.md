@@ -1,24 +1,24 @@
-# Testing Plan
+# Testing
 
-Record each test command, environment, expected result and observed result. Distinguish physical-board tests from host/QEMU tests.
+Tests must distinguish physical-board validation from host or QEMU substitutes.
 
-## Driver Smoke Test
+## Character-Device Smoke Test
 
-- Confirm the module loads and `/dev/aesdchar` exists.
-- Write a short known byte sequence, read it back according to the driver's interface, and compare exact bytes.
-- Record permissions, kernel logs and any cleanup needed.
+- Confirm module loading and `/dev/aesdchar` existence.
+- Write known bytes and read them back according to the implemented device API.
+- Capture kernel logs and exact results.
 
 ## TCP Smoke Test
 
-- Start the server and connect using a documented client command/script.
-- Send one known message using the protocol's expected terminator/boundary.
-- Verify the server's response and, where possible, inspect the character-device data.
-- Disconnect and confirm the server remains usable.
+- Start the server.
+- Connect one client and send a known protocol message.
+- Verify the response.
+- Confirm received data reaches the character-device path where hardware permits.
 
-## Minimal Integration Test
+## Integration Evidence
 
-Verify the same known input travels from a remote client through the TCP server into `/dev/aesdchar` and the expected response returns. Record the board, interface/IP, software revisions and logs.
+Record board/interface/IP, revisions, commands, serial logs, client output and server logs.
 
-## Evidence and Limitations
+## Defer for Scope
 
-Capture serial/kernel logs and client/server output for physical tests. Mark tests run under QEMU or on the host as substitutes, not physical hardware evidence. Defer concurrency, wraparound stress and failure-injection tests if they exceed the 18-hour project capacity; list them as future work instead of claiming coverage.
+Concurrency stress, wraparound stress and failure injection may be deferred if they exceed six-hour sprint capacity. Mark such work as future work rather than completed validation.

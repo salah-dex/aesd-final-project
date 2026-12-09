@@ -1,15 +1,9 @@
 # Architecture Decisions
 
-Document significant technical decisions in this directory, including:
+Document significant decisions in separate ADR files.
 
-- Buildroot and external-tree versions.
-- Board defconfig selection or adaptation.
-- Character-device API and locking model.
-- TCP protocol behavior.
+- Buildroot and external-tree revisions.
+- Board configuration selection.
+- Character-device locking and API behavior.
+- TCP message boundaries.
 - Startup and shutdown mechanism.
-
-Use one file per decision in the following format:
-
-```text
-ADR-NNN-title.md
-```

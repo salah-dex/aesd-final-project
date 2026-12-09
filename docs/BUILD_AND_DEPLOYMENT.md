@@ -1,22 +1,30 @@
-# Build and Deployment Notes
+# Build and Deployment
 
-The board configuration and deployment flow are not yet verified. Do not treat this document as a ready-to-run flashing recipe until Sprint 1 confirms the selected Bootlin/Buildroot revisions and artifact layout.
+Board support and deployment artifacts are not yet verified. This is a planning document, not a flashing recipe.
 
-## Before Building
+## Sprint 1 Investigation
 
-1. Record the host OS and required Buildroot host packages.
-2. Pin the Buildroot and external-tree revisions.
-3. Confirm that the selected defconfig/device tree supports the STM32MP157D-DK1, not merely a related STM32 board.
-4. Record available disk space and expected build duration.
+- Record host OS and Buildroot dependencies.
+- Pin Buildroot and external-tree revisions.
+- Confirm DK1 support, not merely support for another STM32 board.
+- Identify kernel, U-Boot, device tree and SD-image artifacts.
+- Record serial-console settings and boot procedure.
 
 ## Build Procedure
 
-Once the compatible configuration has been confirmed, add exact commands here, including external-tree selection, defconfig, build command and artifact locations. Keep the commands aligned with the committed revision/configuration.
+Add exact commands only after compatibility is confirmed:
 
-## Deployment and Serial Console
+```sh
+make <project-defconfig>
+make
+```
 
-Document the verified SD-card layout, boot switches/jumpers, serial-console settings and recovery steps only after checking against the board documentation and successfully testing them. Never write an image to a host disk without confirming the target device.
+Record build output, source revisions and generated artifact paths. Replace placeholders before using this guide as a deployment procedure.
 
-## Validation Record
+## Deployment
 
-For each successful build or deployment, record date, source revisions, configuration, command, result and relevant log/artifact references. A successful build alone does not demonstrate a successful board boot.
+Before writing an SD card, identify and verify the target device and official boot layout. Document image files, partition setup, boot switches and recovery steps only after board testing.
+
+## Evidence
+
+Record date, revisions, configuration, command, result and log/artifact links. A successful build does not prove a successful boot.
