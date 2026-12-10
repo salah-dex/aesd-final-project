@@ -5,7 +5,7 @@ A reproducible, limited-scope Buildroot project for the **STM32MP157D-DK1**. It 
 ## Wiki and Documentation
 
 - [Project Overview](https://github.com/salah-dex/aesd-final-project/wiki/Project-Overview)
-- [Development Schedule](https://github.com/salah-dex/aesd-final-project/wiki/Development-Schedule)
+- [Development Schedule](https://github.com/salah-dex/aesd-final-project/wiki/Project-Schedule)
 - [Build and Deployment](https://github.com/salah-dex/aesd-final-project/wiki/Build-and-Deployment)
 - [Testing](https://github.com/salah-dex/aesd-final-project/wiki/Testing)
 
