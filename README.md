@@ -23,16 +23,7 @@ Versioned copies are maintained in [`docs/`](docs/).
 ## Repository Structure
 
 ```text
-.
-├── buildroot/configs/            # Project defconfigs
-├── external/                     # Buildroot external tree and package recipes
-├── kernel/aesdchar/              # Character-driver source/adaptation
-├── application/aesdsocket/       # TCP server source/adaptation
-├── rootfs-overlay/               # Init scripts and target configuration
-├── board/stm32mp157d-dk1/        # Board-specific files and post-image steps
-├── tests/                        # Host and target validation
-├── docs/                         # Project documentation
-└── README.md
+
 ```
 
 ## Status
