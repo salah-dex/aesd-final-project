@@ -18,7 +18,7 @@ Versioned copies are maintained in [`docs/`](docs/).
 - **Base candidate:** [Bootlin buildroot-external-st](https://github.com/bootlin/buildroot-external-st)
 - **Application:** TCP server communicating with `/dev/aesdchar`
 - **Kernel component:** AESD circular-buffer character driver
-- **Effort:** Three weekly sprints, 6 hours each (18 hours total)
+- **Effort:** Three weekly sprints, 12 hours each (36 hours total)
 
 ## Repository Structure
 
