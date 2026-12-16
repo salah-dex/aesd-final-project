@@ -1,1 +1,0 @@
-# Buildroot External Package
