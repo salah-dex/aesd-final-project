@@ -1,0 +1,35 @@
+
+services:
+
+  build:
+    image: aesd-buildroot-dev:latest
+
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+      args:
+        USER_UID: ${LOCAL_UID}
+        USER_GID: ${LOCAL_GID}
+
+    container_name: aesd-buildroot-dev
+
+    working_dir: /workspace
+
+    volumes:
+      # Project sources
+      - .:/workspace
+
+      # Persistent Buildroot download cache
+      - ./downloads:/cache/downloads
+
+      # Persistent compiler cache
+      - ./ccache:/cache/ccache
+
+    environment:
+      BR2_DL_DIR: /cache/downloads
+      BR2_CCACHE_DIR: /cache/ccache
+
+    stdin_open: true
+    tty: true
+
+    init: true

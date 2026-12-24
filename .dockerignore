@@ -1,0 +1,12 @@
+.git
+**/.git
+output/
+downloads/
+ccache/
+buildroot/
+external/
+buildroot-external-aesd/
+*.img
+*.wic
+*.ext4
+*.tar
